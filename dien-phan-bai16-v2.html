@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 16 – Điện phân (Hóa học 12)</title>
+<style>
+:root{--bg:#F4F8FB;--tx:#1B2631;--g:#117864;--b:#2E86C1;--r:#E74C3C;--y:#D68910;--card:rgba(255,255,255,.55);--bd:rgba(255,255,255,.9);--ln:rgba(31,97,141,.08);--ov:#fffffff2}
+[data-t=dark]{--bg:#0f1b26;--tx:#E8F1F7;--g:#48C9B0;--card:rgba(25,42,58,.6);--bd:rgba(255,255,255,.2);--ln:rgba(255,255,255,.05);--ov:#14222ef2}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;color:var(--tx);font-family:"Segoe UI",Roboto,Arial,sans-serif;
+background:radial-gradient(circle at 15% 10%,rgba(46,134,193,.2),transparent 45%),radial-gradient(circle at 90% 95%,rgba(17,120,100,.2),transparent 45%),linear-gradient(var(--ln) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:34px 56px;font-size:calc(22px*var(--fs,1));opacity:0;pointer-events:none;transform:translateX(80px) scale(.96);filter:blur(6px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
+.slide.past{transform:translateX(-80px) scale(.96)}.slide.active{opacity:1;transform:none;filter:none;pointer-events:auto}
+h1{font-size:60px;color:var(--g);line-height:1.1}h2{font-size:38px;color:var(--g);padding-bottom:10px;position:relative;margin-bottom:16px}
+h2:after{content:"";position:absolute;left:0;bottom:0;height:5px;width:150px;border-radius:3px;background:linear-gradient(90deg,var(--b),var(--r));transform-origin:left;transform:scaleX(.2);transition:transform .9s .2s}.slide.active h2:after{transform:none}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;height:545px}.col{display:flex;flex-direction:column;gap:10px}
+.card,.glass{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-left:6px solid var(--b);border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px #1f618d26,inset 0 1px 0 #fff6;line-height:1.35}
+.card.a{border-left-color:var(--r)}.card.c{border-left-color:var(--b)}.card.g{border-left-color:var(--g)}.card.y{border-left-color:var(--y)}
+.card b{color:var(--g)}.A{color:var(--r);font-weight:700}.C{color:var(--b);font-weight:700}
+.reveal-item{opacity:0;transform:translateY(20px) scale(.95);transition:opacity .5s,transform .35s}
+.reveal-item.on{opacity:1;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.fig{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;border-radius:18px;background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--bd);box-shadow:0 10px 30px #1f618d30;transform:scale(.93);transition:transform .9s}.slide.active .fig{transform:none}
+.fig canvas{flex:1;min-height:0;width:100%;object-fit:contain}
+.cap{font-size:.6em;padding:6px 12px;line-height:1.35;border-top:1px solid var(--bd)}
+.tabs{display:flex;gap:6px;padding:6px 8px;flex-wrap:wrap}.tabs button,.vr button,.qo,#qg button,.ov button{font:inherit;font-size:.7em;border:0;border-radius:8px;padding:6px 10px;background:var(--b);color:#fff;cursor:pointer}
+.tabs button:not(.on){opacity:.55}.tabs button.on{background:var(--g)}
+.lad{display:grid;gap:10px;padding:14px;height:100%;align-content:center}.lad p{margin:4px 0;font-size:.9em}.lad .w{color:var(--r);font-weight:600}
+.chain{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;height:100%;font-size:1.1em}.chain .glass{width:75%;text-align:center;border-left-width:1px;font-weight:700}
+.cover{display:flex;flex-direction:column;justify-content:center;gap:18px}.cover p{font-size:1.2em;color:var(--b)}
+table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;font-size:.8em;background:var(--card)}th{background:var(--g);color:#fff}td,th{padding:6px 10px;border-bottom:1px solid var(--bd);text-align:left}
+#bar{position:fixed;left:0;right:0;bottom:0;height:52px;background:#1B2631;color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;z-index:50;font-size:14px}
+#bar button{background:#2E86C1;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}#bar button:hover{background:#117864}
+#pg{flex:1;height:8px;background:#34495e;border-radius:4px;overflow:hidden}#pgi{height:100%;width:100%;background:linear-gradient(90deg,#117864,#E74C3C);transform-origin:left;transform:scaleX(0);transition:transform .6s}
+#cd.warn{color:#ff6b6b;animation:bl .8s infinite}@keyframes bl{50%{opacity:.3}}
+.ov{position:fixed;z-index:60;background:var(--ov);backdrop-filter:blur(16px);border-radius:16px;box-shadow:0 14px 50px #0005;padding:18px 22px;display:none;color:var(--tx);border:1px solid var(--bd);max-height:86vh;overflow:auto}.ov.on{display:block}
+#notes{left:5%;right:5%;bottom:64px;font-size:19px;line-height:1.5;border-top:6px solid var(--y)}
+#qp{left:15%;right:15%;top:12%;font-size:19px}#qp summary{cursor:pointer;font-weight:700;margin-top:10px;color:var(--b)}
+#help{left:25%;right:25%;top:12%;font-size:17px;line-height:1.7}
+#grid{inset:0;border-radius:0;grid-template-columns:repeat(4,1fr);gap:14px;background:#1B2631ee}#grid.on{display:grid}#grid div{background:var(--ov);border-radius:10px;padding:14px;cursor:pointer;min-height:100px;font-weight:600;color:var(--g)}
+#vl{inset:4%}#vl.on{display:flex;gap:18px}#vc{height:min(78vh,540px);aspect-ratio:520/540}.vr{flex:1;display:flex;flex-direction:column;gap:10px;font-size:17px}.vr .tabs{padding:0}
+#qg{left:22%;right:22%;top:10%;font-size:20px}.qo{display:block;width:100%;text-align:left;margin:8px 0;font-size:.85em!important;background:var(--b)}.qo.ok{background:#117864!important}.qo.no{background:#C0392B!important}
+#cl{left:30%;right:30%;top:16%;font-size:18px}#cl input,#cl select{font:inherit;padding:4px;width:100%;margin:4px 0 10px}
+#dc,#cf{position:fixed;inset:0;z-index:40;pointer-events:none}#cf{z-index:90}#dc.on{pointer-events:auto;cursor:crosshair}
+#las{position:fixed;width:20px;height:20px;border-radius:50%;background:red;box-shadow:0 0 18px 8px #f006;z-index:70;display:none;pointer-events:none;margin:-10px 0 0 -10px}
+#spot{position:fixed;inset:0;z-index:45;pointer-events:none;display:none;background:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),transparent 140px,#000b 165px)}
+[contenteditable=true]{outline:2px dashed var(--y);outline-offset:2px}
+@page{size:1280px 720px;margin:0}
+@media print{html,body{overflow:visible;height:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}#bar,.ov,#dc,#cf,#las,#spot{display:none!important}
+#stage{position:static;transform:none!important;width:1280px;height:auto}.slide{position:relative;height:720px;opacity:1;transform:none;filter:none;page-break-after:always;break-after:page}
+.reveal-item{opacity:1!important;transform:none!important}.fig{transform:none}h2:after{transform:none}}
+</style></head><body>
+<div id="stage"></div><canvas id="dc"></canvas><canvas id="cf"></canvas><div id="las"></div><div id="spot"></div>
+<div id="notes" class="ov"></div><div id="grid" class="ov"></div>
+<div id="qp" class="ov"><b>Q&A – Phản biện nhanh</b>
+<details><summary>Vì sao điện phân dd NaNO₃ thực chất là điện phân nước?</summary>Na⁺ không bị khử, NO₃⁻ không bị oxi hóa → H₂O phóng điện ở cả hai cực.</details>
+<details><summary>Vì sao NaCl không màng ngăn tạo nước Javel?</summary>Cl₂ ở anode tác dụng NaOH ở cathode: Cl₂ + 2NaOH → NaCl + NaClO + H₂O.</details>
+<details><summary>Anode tan khác anode trơ thế nào?</summary>Anode tan (Cu, Ag…) bị oxi hóa trước; anode trơ (Pt, than chì) chỉ truyền electron.</details>
+<details><summary>Vì sao m dd giảm = m KL + m khí?</summary>Chất thoát khỏi dung dịch (kim loại bám cathode, khí bay ra) làm giảm khối lượng dung dịch.</details></div>
+<div id="help" class="ov"><b>Phím tắt</b><br>→/Space tiếp · ← lùi · 1–8 nhảy · F toàn màn hình · vuốt cảm ứng<br>V phòng thí nghiệm ảo · C máy tính Faraday · R quiz game<br>N ghi chú · G lưới · L laser · D vẽ · X xóa nét · S spotlight · Q Q&A<br>E sửa chữ · T sáng/tối · A âm thanh · ? bảng này · Esc đóng</div>
+<div id="vl" class="ov"><canvas id="vc" width="520" height="540"></canvas><div class="vr"><b>Phòng thí nghiệm ảo</b><div class="tabs" id="vt"></div><div id="vi"></div></div></div>
+<div id="cl" class="ov"><b>Máy tính Faraday</b><br>Cường độ I (A)<input id="ci" type="number" value="5" step="any">Thời gian t (s)<input id="ct" type="number" value="1930" step="any">Chất thu được<select id="cs"><option value="64,2">Cu (A=64, n=2)</option><option value="108,1">Ag (A=108, n=1)</option><option value="65,2">Zn (A=65, n=2)</option><option value="59,2">Ni (A=59, n=2)</option><option value="27,3">Al (A=27, n=3)</option><option value="23,1">Na (A=23, n=1)</option><option value="2,2">H₂ (M=2, n=2)</option><option value="32,4">O₂ (M=32, n=4)</option></select><div id="co"></div></div>
+<div id="qg" class="ov"></div>
+<div id="bar"><button id="pv">◀</button><button id="nx">▶</button><span id="cnt"></span><div id="pg"><div id="pgi"></div></div><button id="fm">A-</button><button id="fp">A+</button><span id="clk">00:00</span><button id="cdb">⏳</button><span id="cd"></span></div>
+<script>
+const $=s=>document.querySelector(s),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+// ---------- Mô phỏng canvas ----------
+const G={O2:['O₂','rgba(255,255,255,.6)'],H2:['H₂','rgba(255,255,255,.6)'],Cl2:['Cl₂','rgba(190,235,110,.75)'],CO:['CO, CO₂','rgba(90,90,90,.6)']};
+const CU={n:'CuSO₄, điện cực trơ',sol:[46,134,193],fade:1,ca:'Cu',an:'O2',ph:[7,2],ic:['Cu²⁺','SO₄²⁻'],caL:'Cu²⁺ + 2e → Cu',anL:'2H₂O → O₂ + 4H⁺ + 4e',ob:'Cu phủ cathode, khí O₂ ở anode, xanh nhạt dần, pH giảm'};
+const NA={n:'NaCl có màng ngăn',sol:[214,234,248],ca:'H2',an:'Cl2',mid:1,pink:1,ph:[7,13],ic:['Na⁺','Cl⁻'],caL:'2H₂O + 2e → H₂ + 2OH⁻',anL:'2Cl⁻ → Cl₂ + 2e',ob:'H₂ ở cathode (hồng phenolphtalein), Cl₂ ở anode, tạo NaOH, pH tăng'};
+const CFG={cu:CU,nacl:NA,javel:{...NA,n:'NaCl không màng ngăn',mid:0,pink:0,tint:[235,225,120],ph:[7,9],caL:NA.caL,anL:NA.anL+' · Cl₂ + 2NaOH → NaCl + NaClO + H₂O',ob:'Thu NaClO: nước Javel có tính tẩy màu'},
+cucu:{n:'Tinh chế Cu',sol:[46,134,193],ca:'Cu',an:'Cu',ph:[7,7],ic:['Cu²⁺','SO₄²⁻'],caL:'Cu²⁺ + 2e → Cu (tinh khiết)',anL:'Cu (thô) → Cu²⁺ + 2e',ob:'Anode Cu thô tan dần, cathode dày lên, xanh không đổi'},
+ma:{n:'Mạ điện',sol:[46,134,193],ca:'Cu',an:'Cu',ph:[7,7],ic:['Mⁿ⁺','X⁻'],caL:'Vật cần mạ (−): Mⁿ⁺ + ne → M',anL:'Kim loại mạ (+): M → Mⁿ⁺ + ne',ob:'Lớp kim loại phủ đều lên vật: chống ăn mòn, trang trí'},
+al:{n:'Al₂O₃ nóng chảy + cryolite',sol:[249,231,159],ca:'Al',an:'CO',melt:1,ic:['Al³⁺','O²⁻'],caL:'Al³⁺ + 3e → Al',anL:'2O²⁻ → O₂ + 4e; C + O₂ → CO₂/CO',ob:'Al lỏng chìm đáy, anode than chì mòn dần, thoát CO, CO₂'}};
+class Sim{constructor(cv,k,gate,cap){this.cv=cv;this.x=cv.getContext('2d');this.gate=gate;this.cap=cap;this.set(k)}
+set(k){this.k=k;this.c=CFG[k];this.t=0;this.p=0;this.b=[];if(this.cap)this.cap.innerHTML=`<b>${this.c.n}</b><br><span class=C>Cathode (−):</span> ${this.c.caL}<br><span class=A>Anode (+):</span> ${this.c.anL}<br>${this.c.ob}`}
+frame(dt){const x=this.x,c=this.c,t=(this.t+=dt),p=(this.p=Math.min(1,this.p+dt/40)),dk=document.documentElement.dataset.t=='dark';x.clearRect(0,0,520,540);x.textAlign='left';
+x.lineWidth=4;x.strokeStyle='#7F8C8D';x.beginPath();x.moveTo(161,100);x.lineTo(161,50);x.lineTo(230,50);x.moveTo(290,50);x.lineTo(359,50);x.lineTo(359,100);x.stroke();
+x.fillStyle='#1B2631';x.fillRect(230,30,60,40);x.font='bold 24px sans-serif';x.fillStyle='#5DADE2';x.fillText('−',238,58);x.fillStyle='#E74C3C';x.fillText('+',268,58);
+const P=()=>{x.beginPath();x.moveTo(90,190);x.lineTo(90,440);x.quadraticCurveTo(90,470,120,470);x.lineTo(400,470);x.quadraticCurveTo(430,470,430,440);x.lineTo(430,190);x.closePath()};
+let [r,g,b]=c.sol,m=c.fade?p*.75:0;r+=(255-r)*m;g+=(255-g)*m;b+=(255-b)*m;if(c.tint){r+=(c.tint[0]-r)*p;g+=(c.tint[1]-g)*p;b+=(c.tint[2]-b)*p}
+P();x.fillStyle=`rgba(${r|0},${g|0},${b|0},.6)`;x.fill();x.save();x.clip();
+if(c.pink){const R=40+p*150,gr=x.createRadialGradient(161,300,5,161,300,R);gr.addColorStop(0,`rgba(255,60,150,${.15+.5*p})`);gr.addColorStop(1,'rgba(255,60,150,0)');x.fillStyle=gr;x.fillRect(90,190,340,280)}
+if(c.ca=='Al'){x.fillStyle='#BDC3C7';x.fillRect(90,462-p*40,340,8+p*40)}
+if(c.mid){x.fillStyle='rgba(110,120,130,.75)';x.fillRect(256,190,8,280)}
+x.font='9px sans-serif';x.textAlign='center';
+if(c.ic)for(let i=0;i<6;i++){const d=(t*14+i*25)%150,y=230+(i*41)%110;[['#E67E22',340-d,y,c.ic[0]],['#117864',190+d,y+22,c.ic[1]]].forEach(([f,px,py,l])=>{x.globalAlpha=.8;x.fillStyle=f;x.beginPath();x.arc(px,py,8,0,7);x.fill();x.globalAlpha=1;x.fillStyle='#fff';x.fillText(l,px,py+3)})}
+x.textAlign='left';
+const em=(k,x0)=>{if(G[k]&&Math.random()<dt*7&&this.b.length<90)this.b.push({x:x0+(Math.random()<.5?-4:26),y:190+Math.random()*150,r:2+Math.random()*3,v:35+Math.random()*30,ph:Math.random()*6,g:k})};em(c.ca,150);em(c.an,348);
+this.b=this.b.filter(o=>{o.y-=o.v*dt;o.x+=Math.sin(t*3+o.ph)*10*dt;o.r+=dt*.4;if(o.y<190)return 0;x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fillStyle=G[o.g][1];x.fill();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=1;x.stroke();return 1});
+x.restore();
+if(c.ca=='Cu'){const w=p*11;x.fillStyle='#B87333';x.fillRect(150-w,190,22+2*w,160)}
+x.fillStyle='#5D6D7E';x.fillRect(150,90,22,260);
+const an=c.an=='Cu'?[348+p*6,22-p*12,'#D68910']:c.an=='CO'?[348+p*3,22-p*6,'#2C3E50']:[348,22,'#5D6D7E'];x.fillStyle=an[2];x.fillRect(an[0],90,an[1],260);
+x.save();x.shadowColor='#F7DC6F';x.shadowBlur=14;x.fillStyle='#FCF3CF';for(let i=0;i<8;i++){const s=(t*60+i*37.5)%300,q=s<50?[359,100-s]:s<250?[359-(s-50)*.99,50]:[161,50+(s-250)];x.beginPath();x.arc(q[0],q[1],4,0,7);x.fill()}x.restore();
+P();x.lineWidth=4;x.strokeStyle='rgba(120,150,170,.9)';if(c.melt){x.shadowColor='#E67E22';x.shadowBlur=22+Math.sin(t*3)*8}x.stroke();x.shadowBlur=0;
+x.font='bold 18px sans-serif';x.fillStyle='#2E86C1';x.fillText('Cathode (−)',32,125);x.fillStyle='#E74C3C';x.fillText('Anode (+)',385,125);
+x.font='bold 17px sans-serif';x.fillStyle=dk?'#fff':'#1B2631';if(G[c.ca])x.fillText(G[c.ca][0],150,178);if(G[c.an])x.fillText(G[c.an][0],335,178);
+if(c.ph){const h=this.pH=c.ph[0]+(c.ph[1]-c.ph[0])*p,gr=x.createLinearGradient(90,0,430,0);['#E74C3C','#F39C12','#F7DC6F','#58D68D','#2E86C1','#8E44AD'].forEach((k,i)=>gr.addColorStop(i/5,k));x.fillStyle=gr;x.fillRect(90,488,340,10);x.fillStyle=dk?'#fff':'#1B2631';x.fillRect(88+340*h/14,483,4,20);x.fillText('pH = '+h.toFixed(1),90,525)}else x.fillText('t° ≈ 1000°C (cryolite hạ từ ~2050°C)',90,525)}}
+// ---------- Slides ----------
+const c=(t,k='')=>`<div class="card ${k} reveal-item">${t}</div>`;
+const sim=(k,tabs)=>(tabs?'<div class="tabs">'+tabs.map(([a,n],i)=>`<button data-k="${a}" class="${i?'':'on'}">${n}</button>`).join('')+'</div>':'')+`<canvas width="520" height="540" data-sim="${k}"></canvas><div class="cap"></div>`;
+const S=[
+{h:`<div class="grid" style="height:620px"><div class="cover"><h1 class="reveal-item">Bài 16 – ĐIỆN PHÂN</h1><p class="reveal-item">Hóa học 12 · Điện hóa học</p><div class="reveal-item" style="display:flex;gap:12px"><span class="glass A">Anode (+)</span><span class="glass C">Cathode (−)</span><span class="glass">điện năng → hóa năng</span></div></div><div class="fig">${sim('cu')}</div></div>`,n:'Mở bài bằng mô phỏng: bọt khí O₂ ở anode, Cu bám cathode, electron chạy trong dây. Hỏi: điều gì khiến phản ứng xảy ra?'},
+{t:'Khái niệm & bản chất',f:sim('cu'),l:[c('Phản ứng oxi hóa – khử <b>không tự xảy ra</b>, nhờ <b>dòng điện một chiều</b>','g'),c('<b>Điện năng → Hóa năng</b>','y'),c('<span class="A">Anode (+)</span>: <b>oxi hóa</b>','a'),c('<span class="C">Cathode (−)</span>: <b>khử</b>','c'),c('Ngược dấu với pin Galvani','')],n:'Pin Galvani: phản ứng tự xảy ra sinh điện; điện phân: cấp điện để ép phản ứng xảy ra. Electron chạy từ anode qua nguồn đến cathode.'},
+{t:'Thứ tự điện phân',f:`<div class="lad"><div class="glass c"><b class="C">Cathode (−): ưu tiên chất oxi hóa mạnh</b><p>Ag⁺ > Cu²⁺ > H⁺ > Fe²⁺ > Zn²⁺ …</p><p class="w">K⁺ Na⁺ Ca²⁺ Mg²⁺ Al³⁺ không bị khử → H₂O khử</p></div><div class="glass a"><b class="A">Anode (+) trơ: ưu tiên chất khử mạnh</b><p>I⁻ > Br⁻ > Cl⁻ > H₂O</p><p class="w">SO₄²⁻ NO₃⁻ CO₃²⁻ PO₄³⁻ F⁻ không bị oxi hóa</p></div></div>`,l:[c('<span class="C">Cathode (−)</span>: chất oxi hóa <b>mạnh hơn</b> khử trước','c'),c('K⁺, Na⁺, Ca²⁺, Mg²⁺, Al³⁺ <b>không bị khử</b>: 2H₂O + 2e → H₂ + 2OH⁻','c'),c('<span class="A">Anode (+)</span> trơ: I⁻ > Br⁻ > Cl⁻ > H₂O','a'),c('SO₄²⁻, NO₃⁻, CO₃²⁻, PO₄³⁻, F⁻ <b>không bị oxi hóa</b>: 2H₂O → O₂ + 4H⁺ + 4e','a'),c('<b>Anode tan</b>: kim loại bị oxi hóa trước','y')],n:'Hỏi lớp: vì sao điện phân dd NaNO₃ thực chất là điện phân nước?'},
+{t:'Điện phân dung dịch điển hình',f:sim('cu',[['cu','CuSO₄'],['nacl','NaCl có màng ngăn'],['javel','NaCl không màng']]),l:[c('<b>CuSO₄</b>: 2CuSO₄ + 2H₂O → 2Cu + O₂ + 2H₂SO₄<br>pH <b>giảm</b>, xanh nhạt dần','c'),c('<b>NaCl có màng ngăn</b>: 2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂<br>pH <b>tăng</b>, quanh cathode hồng (phenolphtalein)','g'),c('<b>NaCl không màng ngăn</b>: NaCl + H₂O → NaClO + H₂<br><b>Nước Javel</b> tẩy màu','y')],n:'Bấm các tab trong khung mô phỏng để so sánh. Chờ khoảng 30 giây để thấy rõ thay đổi màu và pH.'},
+{t:'Ứng dụng 1 – Sản xuất kim loại',f:sim('al'),l:[c('Điện phân <b>nóng chảy</b>: Na, K, Mg, Ca, Al','g'),c('2Al₂O₃ → 4Al + 3O₂ (quặng <b>bauxite</b>)','c'),c('<b>Cryolite Na₃AlF₆</b>: ~2050°C → ~1000°C','y'),c('Tăng dẫn điện, bảo vệ Al lỏng','y'),c('Anode than chì hao mòn → <b>CO, CO₂</b>','a')],n:'Nhấn mạnh tiết kiệm năng lượng nhờ cryolite và vì sao phải thay anode than chì.'},
+{t:'Ứng dụng 2 & 3 – Tinh chế & Mạ điện',f:sim('cucu',[['cucu','Tinh chế Cu'],['ma','Mạ điện']]),l:[c('<b>Tinh chế Cu</b>: anode Cu thô, cathode Cu tinh khiết, dd CuSO₄','g'),c('Anode: Cu → Cu²⁺ + 2e · Cathode: Cu²⁺ + 2e → Cu','y'),c('<b>Mạ điện</b>: vật cần mạ = <span class="C">cathode (−)</span>','c'),c('Kim loại mạ = <span class="A">anode (+)</span> (anode tan)','a'),c('Chống ăn mòn & trang trí','')],n:'Đây là anode tan. Quan sát anode mòn dần, cathode dày lên.'},
+{t:'Định luật Faraday & công thức nhanh',f:`<div class="chain"><div class="glass">Q = I·t</div>↓<div class="glass">nₑ = Q / F</div>↓<div class="glass">m = A·nₑ / n</div><small>Nhấn C để mở máy tính Faraday</small></div>`,l:[c('<b>m = A·I·t / (n·F)</b>','y'),c('Q = I·t = nₑ·F · F ≈ <b>96500 C/mol</b>','g'),c('m<sub>dd giảm</sub> = m<sub>KL</sub> + m<sub>khí</sub>','a'),c('<b>Bảo toàn electron</b>: nₑ cathode nhận = nₑ anode nhường','c'),c('VD: I = 5 A, t = 1930 s → nₑ = 0,1 mol → m<sub>Cu</sub> = 3,2 g','')],n:'Đổi thời gian ra giây. Ví dụ Cu: m = 64·0,1/2 = 3,2 g. Mở máy tính bằng phím C.'},
+{h:`<h2>Tổng kết & ôn tập</h2><table class="reveal-item"><tr><th></th><th>Cathode (−)</th><th>Anode (+)</th></tr><tr><td>Quá trình</td><td>Khử</td><td>Oxi hóa</td></tr><tr><td>Ion về</td><td>Cation</td><td>Anion</td></tr><tr><td>Ưu tiên</td><td>OXH mạnh</td><td>Khử mạnh</td></tr><tr><td>Pin Galvani</td><td>Cực (+)</td><td>Cực (−)</td></tr></table>${c('Điện phân: điện năng → hóa năng · m = A·I·t/(nF)','y" style="margin-top:14px')}${c('<b>R</b>: Quiz game · <b>Q</b>: phản biện nhanh · <b>V</b>: phòng lab ảo','g" style="margin-top:12px')}`,n:'Chốt bằng bảng, sau đó chơi quiz (R) hoặc Q&A (Q).'}];
+S.forEach((s,i)=>{const e=document.createElement('section');e.className='slide';e.innerHTML=s.h||`<h2>${s.t}</h2><div class="grid"><div class="col">${s.l.join('')}</div><div class="fig">${s.f}</div></div>`;$('#stage').append(e)});
+const sl=[...document.querySelectorAll('.slide')];
+// edit store
+let edits={};try{edits=JSON.parse(LS('d16_e')||'{}')}catch(e){}
+const EL=[...document.querySelectorAll('.slide h1,.slide h2,.slide .card,.slide td,.slide th')];EL.forEach((e,i)=>{e.dataset.e=i;if(edits[i])e.innerHTML=edits[i]});
+// sims
+const sims=[];document.querySelectorAll('canvas[data-sim]').forEach(cv=>{const f=cv.parentElement,s=cv.closest('.slide');sims.push(new Sim(cv,cv.dataset.sim,()=>s.classList.contains('active'),f.querySelector('.cap')))});
+const vl=new Sim($('#vc'),'cu',()=>$('#vl').classList.contains('on'),$('#vi'));sims.push(vl);
+$('#vt').innerHTML=[['cu','CuSO₄ (trơ)'],['cucu','CuSO₄ (cực Cu)'],['nacl','NaCl màng ngăn'],['javel','NaCl không màng'],['al','Al₂O₃ nóng chảy']].map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+$('#vt').onclick=e=>{const k=e.target.dataset.k;if(k)vl.set(k)};
+document.addEventListener('click',e=>{const b=e.target.closest('.fig .tabs button');if(!b)return;const f=b.closest('.fig'),s=sims.find(s=>s.cv==f.querySelector('canvas'));s.set(b.dataset.k);f.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b))});
+// confetti
+const cf=$('#cf'),cc=cf.getContext('2d');let pt=[];function boom(){for(let i=0;i<80;i++)pt.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*700,vy:-Math.random()*700-100,c:`hsl(${Math.random()*360},80%,55%)`,l:1.8})}
+function conf(dt){if(!pt.length)return cc.clearRect(0,0,cf.width,cf.height);cc.clearRect(0,0,cf.width,cf.height);pt=pt.filter(q=>{q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt;cc.fillStyle=q.c;cc.fillRect(q.x,q.y,8,5);return q.l>0})}
+let last=performance.now();(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;sims.forEach(s=>s.gate()&&s.frame(dt));conf(dt);requestAnimationFrame(loop)})(last);
+addEventListener('beforeprint',()=>sims.forEach(s=>{s.p=.7;s.frame(.016)}));
+// audio
+let au=null,snd=false;const AC=()=>au||(au=new(window.AudioContext||window.webkitAudioContext)());
+function tone(f,d,v=.07){const a=AC(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}
+function bub(){const a=AC(),n=a.createBufferSource(),L=a.sampleRate*.06,B=a.createBuffer(1,L,a.sampleRate),d=B.getChannelData(0);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L);n.buffer=B;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=600+Math.random()*1800;f.Q.value=8;const g=a.createGain();g.gain.value=.1;n.connect(f).connect(g).connect(a.destination);n.start()}
+setInterval(()=>{if(snd&&sims.some(s=>s.gate()))bub()},230);
+// navigation
+let cur=+LS('d16_s')||0,fs=+LS('d16_f')||1,th=LS('d16_t')||'light',t0=Date.now(),cd=0,ed=false;
+function show(i,instant){const o=cur;cur=Math.max(0,Math.min(7,i));sl.forEach((e,k)=>{e.classList.toggle('active',k==cur);e.classList.toggle('past',k<cur)});
+sl[cur].querySelectorAll('.reveal-item').forEach(x=>x.classList.toggle('on',!!instant||cur==0&&x.closest('h1,.cover')!=null));
+$('#cnt').textContent=`Slide ${cur+1} / 8`;$('#pgi').style.transform=`scaleX(${(cur+1)/8})`;LS('d16_s',cur);$('#notes').innerHTML='<b>Lời giảng gợi ý:</b> '+S[cur].n;if(snd&&o!=cur)tone(520,.18)}
+function next(){const p=[...sl[cur].querySelectorAll('.reveal-item:not(.on)')];if(p.length)p[0].classList.add('on');else if(cur<7)show(cur+1)}
+function back(){const on=[...sl[cur].querySelectorAll('.reveal-item.on')];if(on.length&&cur>0)on[on.length-1].classList.remove('on');else if(cur>0)show(cur-1,true)}
+function fit(){const k=Math.min(innerWidth/1280,(innerHeight-52)/720);$('#stage').style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-52-720*k)/2}px) scale(${k})`}
+function setFs(v){fs=Math.max(.7,Math.min(1.4,v));document.documentElement.style.setProperty('--fs',fs);LS('d16_f',fs)}
+function setTh(v){th=v;document.documentElement.dataset.t=v;LS('d16_t',v)}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+setInterval(()=>{$('#clk').textContent=mmss(Math.floor((Date.now()-t0)/1000));if(cd>0){cd--;$('#cd').textContent=mmss(cd);$('#cd').className=cd<=60?'warn':'';if(!cd&&snd)tone(330,.6)}},1000);
+$('#cdb').onclick=()=>{const o=[0,300,600,900,1800];cd=o[(o.indexOf(cd0)+1)%5];cd0=cd;$('#cd').textContent=cd?mmss(cd):'';$('#cd').className=''};let cd0=0;
+// overlays
+const MOD=['#vl','#cl','#qg','#qp','#help','#grid'];const closeAll=()=>MOD.forEach(m=>$(m).classList.remove('on'));
+function openOv(id,f){const w=$(id).classList.contains('on');closeAll();if(!w){$(id).classList.add('on');f&&f()}}
+$('#grid').innerHTML=S.map((s,i)=>`<div data-i="${i}">${i+1}. ${(s.t)||'Bài 16 – Điện phân'}</div>`).join('');
+$('#grid').onclick=e=>{const d=e.target.closest('div[data-i]');if(d){show(+d.dataset.i,true);closeAll()}};
+// calc
+function calc(){const [A,n]=$('#cs').value.split(',').map(Number),I=+$('#ci').value,t=+$('#ct').value,Q=I*t,ne=Q/96500,m=A*I*t/(n*96500),f=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:4});$('#co').innerHTML=`Q = I·t = <b>${f(Q)} C</b><br>nₑ = Q/F = <b>${f(ne)} mol</b><br>m = A·I·t/(n·F) = <b>${f(m)} g</b>`}
+['ci','ct','cs'].forEach(i=>$('#'+i).oninput=calc);calc();
+// quiz
+const QZ=[{q:'Ở cathode xảy ra quá trình oxi hóa. (Đúng/Sai)',o:['Đúng','Sai'],a:1,e:'Cathode (−) xảy ra quá trình khử.'},{q:'Ion nào KHÔNG bị khử ở cathode khi điện phân dung dịch?',o:['Cu²⁺','Ag⁺','Na⁺','H⁺'],a:2,e:'Na⁺ không bị khử trong nước, H₂O khử thay.'},{q:'Điện phân dd CuSO₄ (điện cực trơ), pH dung dịch thay đổi thế nào?',o:['Tăng','Giảm','Không đổi'],a:1,e:'Sinh H₂SO₄ nên pH giảm.'},{q:'Điện phân dd NaCl không màng ngăn thu được nước Javel. (Đúng/Sai)',o:['Đúng','Sai'],a:0,e:'Cl₂ + 2NaOH → NaCl + NaClO + H₂O.'},{q:'Vai trò chính của cryolite khi điện phân Al₂O₃?',o:['Hạ nhiệt độ nóng chảy','Làm chất oxi hóa','Làm anode','Tăng pH'],a:0,e:'Hạ từ ~2050°C xuống ~1000°C, tăng dẫn điện, bảo vệ Al lỏng.'},{q:'Mạ điện: vật cần mạ nối với cực nào?',o:['Cathode (−)','Anode (+)','Cả hai','Không nối'],a:0,e:'Vật cần mạ là cathode, kim loại mạ là anode.'},{q:'I = 5 A, t = 1930 s, điện phân CuSO₄. Khối lượng Cu ở cathode? (Cu = 64)',o:['1,6 g','3,2 g','6,4 g','0,32 g'],a:1,e:'nₑ = 0,1 mol → m = 64·0,1/2 = 3,2 g.'},{q:'Khi tinh chế Cu, anode là Cu tinh khiết. (Đúng/Sai)',o:['Đúng','Sai'],a:1,e:'Anode là Cu thô, cathode là Cu tinh khiết.'}];
+let qz=[],qk=0,sc=0;
+function qStart(){qz=[...QZ].sort(()=>Math.random()-.5);qk=0;sc=0;qShow()}
+function qShow(){const q=qz[qk];if(!q){$('#qg').innerHTML=`<h3>Hoàn thành! Điểm: ${sc}/${qz.length}</h3><br><button onclick="qStart()">Chơi lại</button>`;if(sc>=qz.length*.7)boom();return}
+$('#qg').innerHTML=`<small>Câu ${qk+1}/${qz.length} · Điểm ${sc}</small><h3>${q.q}</h3>`+q.o.map((o,i)=>`<button class="qo" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')+'<div id="qe"></div>'}
+$('#qg').onclick=e=>{if(e.target.id=='qn'){qk++;return qShow()}const b=e.target.closest('.qo');if(!b||b.dataset.d)return;const q=qz[qk],ok=+b.dataset.i==q.a;document.querySelectorAll('.qo').forEach(o=>{o.dataset.d=1;if(+o.dataset.i==q.a)o.classList.add('ok')});if(ok){sc++;boom()}else b.classList.add('no');$('#qe').innerHTML=`<p>${ok?'✔ Chính xác!':'✘ Chưa đúng.'} ${q.e}</p><button id="qn">Tiếp ▶</button>`;if(snd)tone(ok?880:220,.25)};
+// draw/laser/spot
+const dc=$('#dc'),dx=dc.getContext('2d');let dr=false,dm=false;
+function rs(){dc.width=cf.width=innerWidth;dc.height=cf.height=innerHeight}rs();
+dc.onmousedown=e=>{dr=true;dx.beginPath();dx.moveTo(e.clientX,e.clientY)};dc.onmouseup=()=>dr=false;
+dc.onmousemove=e=>{if(dr){dx.strokeStyle='#E74C3C';dx.lineWidth=4;dx.lineCap='round';dx.lineTo(e.clientX,e.clientY);dx.stroke()}};
+document.addEventListener('mousemove',e=>{const l=$('#las').style;l.left=e.clientX+'px';l.top=e.clientY+'px';const s=$('#spot').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px');
+const k=e.target.closest&&e.target.closest('.card');if(k){const r=k.getBoundingClientRect();k.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');k.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')}});
+document.addEventListener('mouseout',e=>{const k=e.target.closest&&e.target.closest('.card');if(k){k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg')}});
+// edit
+function setEd(v){ed=v;EL.forEach(e=>e.contentEditable=v?'true':'false');if(!v)document.activeElement.blur()}
+document.addEventListener('input',e=>{const k=e.target.closest&&e.target.closest('[data-e]');if(k){edits[k.dataset.e]=k.innerHTML;LS('d16_e',JSON.stringify(edits))}});
+// keys
+onresize=()=>{fit();rs()};
+onkeydown=e=>{const k=e.key.toLowerCase(),inp=e.target.matches&&e.target.matches('input,select,[contenteditable=true]');
+if(k=='escape'){closeAll();$('#notes').classList.remove('on');if(ed)setEd(false);return}if(inp||e.ctrlKey||e.metaKey)return;
+if(k=='arrowright'||k==' '){e.preventDefault();next()}else if(k=='arrowleft')back();else if(/^[1-8]$/.test(k))show(+k-1,true);
+else if(k=='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+else if(k=='n')$('#notes').classList.toggle('on');else if(k=='g')openOv('#grid');else if(k=='v')openOv('#vl');else if(k=='c')openOv('#cl');else if(k=='r')openOv('#qg',qStart);else if(k=='q')openOv('#qp');
+else if(k=='l'){const l=$('#las').style;l.display=l.display=='block'?'none':'block'}else if(k=='d'){dm=!dm;dc.classList.toggle('on',dm)}else if(k=='x')dx.clearRect(0,0,dc.width,dc.height);
+else if(k=='s'){const s=$('#spot').style;s.display=s.display=='block'?'none':'block'}else if(k=='t')setTh(th=='dark'?'light':'dark');else if(k=='e')setEd(!ed);
+else if(k=='a'){snd=!snd;if(snd){AC().resume();tone(660,.2)}}else if(k=='?'||(k=='/'&&e.shiftKey))openOv('#help')};
+$('#pv').onclick=back;$('#nx').onclick=next;$('#fm').onclick=()=>setFs(fs-.1);$('#fp').onclick=()=>setFs(fs+.1);
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?next():back()});
+setFs(fs);setTh(th);fit();show(cur,true);
+</script></body></html>
